@@ -1,0 +1,498 @@
+<!doctype html><html lang="uk"><head><style>
+:where(html) { background-color: var(--background); }
+:where(body) {
+  margin: 0;
+  color: var(--foreground);
+}
+/* The sandbox expands the viewport by this padding and excludes it from the
+   measured height. Authored body resets must not move content across the frame. */
+html > body {
+  padding: var(--visualize-paint-gutter, 0px) !important;
+}</style>
+<script>globalThis.__codexVisualizationInitialGlobals={"statePersistence":"host","stateModelContext":"untrusted","visualizationStyleVariables":{"--accent":"rgb(232, 243, 254)","--accent-foreground":"rgb(44, 103, 197)","--background":"rgb(252, 252, 252)","--border":"rgba(0, 0, 0, 0.1)","--border-strong":"rgba(0, 0, 0, 0.15)","--card":"color-mix(in oklab, rgb(13, 13, 13) 5%, transparent)","--card-foreground":"rgb(13, 13, 13)","--corner-shape":"round","--control-spacing":"12px","--cursor-interaction":"pointer","--destructive":"rgb(146, 59, 15)","--font-mono":"ui-monospace, SFMono-Regular, \"SF Mono\", menlo, consolas, \"Liberation Mono\", monospace","--font-sans":"-apple-system-body, ui-sans-serif, -apple-system, system-ui, \"Segoe UI\", Helvetica, \"Apple Color Emoji\", Arial, sans-serif, \"Segoe UI Emoji\", \"Segoe UI Symbol\"","--font-size-base":"16px","--font-weight-normal":"400","--foreground":"rgb(13, 13, 13)","--input":"rgba(0, 0, 0, 0.15)","--muted":"color-mix(in srgb, rgb(13, 13, 13) 10%, transparent)","--muted-foreground":"rgb(143, 143, 143)","--popover":"rgb(255, 255, 255)","--popover-foreground":"rgb(13, 13, 13)","--primary":"rgb(44, 103, 197)","--primary-foreground":"rgb(255, 255, 255)","--radius":"8px","--radius-2xl":"16px","--radius-lg":"8px","--radius-md":"6px","--radius-sm":"4px","--ring":"rgb(1, 105, 204)","--secondary":"rgb(243, 243, 243)","--secondary-foreground":"rgb(13, 13, 13)","--blue":"rgb(2, 133, 255)","--orange":"rgb(251, 106, 34)","--green":"rgb(4, 184, 76)","--red":"rgb(250, 66, 62)","--purple":"rgb(146, 79, 247)","--yellow":"rgb(255, 195, 0)","--visualize-paint-gutter":"5px","--viz-series-1":"rgb(44, 103, 197)","--viz-series-2":"#f2893c","--viz-series-3":"#5ec978","--viz-series-4":"#ea77b0","--viz-series-5":"#9a7aeb","--viz-series-6":"#3db9b0"},"visualizationTheme":"light"};</script>
+<style id="codex-visualization-host-theme" data-visualization-theme="light">
+:root {}
+</style>
+<script>
+(() => {
+  // Host colors are defaults; later authored styles can give the same names
+  // their own meaning (for example, --muted as a chart's label color).
+  const hostStyles = document.getElementById("codex-visualization-host-theme");
+  const hostStyle = hostStyles.sheet.cssRules[0].style;
+  // Typography, geometry and interaction cursors still follow the host.
+  const styleForProperty = (property) =>
+    /^--(?:font-|radius|corner-shape$|control-spacing$|cursor-interaction$|icon-size$|page-content-inline-inset$|page-header-clearance$|text-page-body$|visualize-paint-gutter$)/.test(property)
+      ? document.documentElement.style
+      : hostStyle;
+  const initialGlobals =
+    globalThis.__codexVisualizationInitialGlobals ?? globalThis.openai;
+  delete globalThis.__codexVisualizationInitialGlobals;
+  if (initialGlobals?.statePersistence != null) {
+    globalThis.openai ??= {};
+    globalThis.openai.statePersistence = initialGlobals.statePersistence;
+    globalThis.openai.stateModelContext = initialGlobals.stateModelContext ?? "none";
+  }
+  if (!true) {
+    return;
+  }
+  let appliedProperties = [];
+  const applyHostStyleVariables = (styleVariables) => {
+    if (styleVariables == null || typeof styleVariables !== "object") {
+      return;
+    }
+    document.documentElement.toggleAttribute(
+      "data-visualize-page-inline-inset", typeof styleVariables["--page-content-inline-inset"] === "string",
+    );
+    document.documentElement.toggleAttribute(
+      "data-visualize-page-header", typeof styleVariables["--page-header-clearance"] === "string",
+    );
+    document.documentElement.toggleAttribute(
+      "data-visualize-live", typeof styleVariables["--font-line-height-base"] === "string",
+    );
+    for (const property of appliedProperties) {
+      styleForProperty(property).removeProperty(property);
+    }
+    appliedProperties = [];
+    for (const [property, value] of Object.entries(styleVariables)) {
+      if (property.startsWith("--") && typeof value === "string") {
+        styleForProperty(property).setProperty(property, value);
+        appliedProperties.push(property);
+      }
+    }
+  };
+
+  const syncHostStyles = (globals) => {
+    applyHostStyleVariables(globals?.visualizationStyleVariables);
+    if (globals?.visualizationTheme != null) {
+      hostStyles.dataset.visualizationTheme = globals.visualizationTheme;
+    }
+    const sandboxDocument = globalThis.frameElement?.ownerDocument;
+    if (sandboxDocument != null && globals?.visualizationTheme != null) {
+      let colorSchemeMeta = sandboxDocument.querySelector(
+        'meta[name="color-scheme"]',
+      );
+      if (colorSchemeMeta == null) {
+        colorSchemeMeta = sandboxDocument.createElement("meta");
+        colorSchemeMeta.name = "color-scheme";
+        sandboxDocument.head.appendChild(colorSchemeMeta);
+      }
+      colorSchemeMeta.content = globals.visualizationTheme;
+      sandboxDocument.documentElement.style.colorScheme =
+        globals.visualizationTheme;
+      // Paint the host surface behind transparent saved visualization documents.
+      sandboxDocument.documentElement.style.backgroundColor =
+        hostStyle.getPropertyValue("--background");
+    }
+  };
+
+  syncHostStyles(initialGlobals);
+  globalThis.addEventListener("openai:set_globals", (event) => {
+    syncHostStyles(event.detail?.globals);
+  });
+})();
+</script>
+
+
+
+
+
+
+<script>
+(() => {
+  const reportEnvironmentError = (value) => {
+    globalThis[Symbol.for("openai.visualize.readiness")]?.onError?.();
+    const error = value instanceof Error ? value : new Error(String(value));
+    void globalThis.openai
+      .callTool(
+        "__codex_inline_visualization_error__",
+        {
+          message: error.message,
+          name: error.name,
+          stack: error.stack,
+        },
+      )
+      .catch(() => {});
+  };
+  const scriptSourceForRepair = (source) => {
+    if (!source) { return ""; }
+    try {
+      const base = new globalThis.URL("https://visualization.invalid/");
+      const url = new globalThis.URL(source, base);
+      if (url.protocol !== "http:" && url.protocol !== "https:") {
+        return url.protocol;
+      }
+      url.username = "";
+      url.password = "";
+      url.search = "";
+      url.hash = "";
+      if (url.origin === base.origin && !source.startsWith("//")) {
+        return url.pathname;
+      }
+      return url.href;
+    } catch {
+      return "";
+    }
+  };
+
+  globalThis.addEventListener("error", (event) => {
+    if (event.target?.localName === "script") {
+      // A script's own onerror may render a fallback or load an alternative.
+      // Let that handler run; failures it throws still reach the global error path.
+      const handlesError = typeof event.target.onerror === "function";
+      globalThis.queueMicrotask(() => {
+        if (!handlesError && !event.defaultPrevented) {
+          const source = scriptSourceForRepair(
+            event.target.getAttribute("src")?.trim().slice(0, 2048),
+          );
+          const error = new Error(source
+            ? "Visualization script could not be loaded: " + source
+            : "Visualization script could not be loaded");
+          error.name = "VisualizationScriptLoadError";
+          reportEnvironmentError(error);
+        }
+      });
+    } else if (event.target === globalThis) {
+      // The browser defers resize notifications to another frame; no script threw.
+      if (event.error == null && (
+        event.message === "ResizeObserver loop completed with undelivered notifications." ||
+        event.message === "ResizeObserver loop limit exceeded"
+      )) {
+        return;
+      }
+      reportEnvironmentError(event.error ?? event.message);
+    }
+  }, true);
+  globalThis.addEventListener("unhandledrejection", (event) => {
+    reportEnvironmentError(event.reason);
+  });
+})();
+</script>
+<script id="codex-visualization-variants">
+(() => {
+  let previousSnapshot = "[]";
+  let roots = [];
+  const report = () => {
+    roots = Array.from(
+      document.querySelectorAll(".viz-carousel[data-active-variant]"),
+    ).slice(0, 32);
+    const selectedVariants = roots.flatMap((root, carousel) => {
+      const variant = root.dataset.activeVariant;
+      const label = root.getAttribute("aria-label")?.slice(0, 256);
+      return variant ? [{
+        carousel,
+        ...(label == null ? {} : { label }),
+        variant: variant.slice(0, 256),
+      }] : [];
+    });
+    const snapshot = JSON.stringify(selectedVariants);
+    if (snapshot !== previousSnapshot) {
+      previousSnapshot = snapshot;
+      void globalThis.openai.callTool("__codex_visualization_annotations__", {
+        type: "variants",
+        selectedVariants,
+      }).catch(() => {});
+    }
+  };
+  const observer = new MutationObserver((records) => {
+    if (records.some((record) => record.type === "attributes") || roots.some((root) => !root.isConnected)) {
+      report();
+    }
+  });
+  observer.observe(document, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ["data-active-variant"],
+  });
+  report();
+  globalThis.addEventListener("pagehide", () => observer.disconnect(), { once: true });
+})();
+</script>
+<script>
+(() => {
+  const selectorInRoot = (target, root) => {
+    const parts = [];
+    for (let element = target; element != null && parts.length < 64; element = element.parentElement) {
+      const id = element.id && globalThis.CSS?.escape?.(element.id);
+      if (id && id.length <= 256) {
+        const selector = ["#" + id, ...parts].join(" > ");
+        const matches = root.querySelectorAll(selector);
+        if (matches.length === 1 && matches[0] === target) {
+          return selector;
+        }
+      }
+      let index = 1;
+      for (let sibling = element.previousElementSibling; sibling != null; sibling = sibling.previousElementSibling) {
+        if (sibling.localName === element.localName) { index += 1; }
+      }
+      const tag = globalThis.CSS?.escape?.(element.localName) ?? element.localName;
+      parts.unshift(tag + ":nth-of-type(" + index + ")");
+      if (parts.join(" > ").length > 1024) { return null; }
+      if (element.parentElement == null) {
+        const selector = parts.join(" > ");
+        const matches = root.querySelectorAll(selector);
+        return matches.length === 1 && matches[0] === target ? selector : null;
+      }
+    }
+    return null;
+  };
+  const describeTarget = (element) => {
+    if (element == null || !element.isConnected) { return undefined; }
+    const tagName = element.localName.toLowerCase();
+    if (!/^[a-z][a-z0-9-]{0,63}$/.test(tagName)) { return undefined; }
+    const parts = [];
+    let current = element;
+    for (let depth = 0; depth < 16; depth += 1) {
+      const root = current.getRootNode();
+      const selector = selectorInRoot(current, root);
+      if (selector == null) { return undefined; }
+      parts.unshift(selector);
+      if (root === document) {
+        const selector = parts.length === 1 ? parts[0] : "shadow:" + parts.join(">>>");
+        if (selector.length > 1024) { return undefined; }
+        const label = (element.getAttribute("aria-label") || element.getAttribute("title") || "")
+          .replace(/[\u0000-\u001f\u007f-\u009f\u061c\u200e\u200f\u2028-\u202e\u2066-\u2069]/gu, " ")
+          .replace(/\s+/g, " ").trim().slice(0, 160);
+        return { selector, tagName, ...(label ? { label } : {}) };
+      }
+      if (!(root instanceof ShadowRoot) || root.mode !== "open") { return undefined; }
+      current = root.host;
+    }
+    return undefined;
+  };
+  let previousSnapshot = JSON.stringify({ isHovering: false });
+  const reportHover = (event, isHovering, isTouch = false, target) => {
+    const report = isTouch
+      ? { isHovering: false, pointerType: "touch" }
+      : { isHovering, ...(isHovering && target != null ? { target } : {}) };
+    const snapshot = JSON.stringify(report);
+    if (snapshot === previousSnapshot) {
+      return;
+    }
+    previousSnapshot = snapshot;
+    void globalThis.openai
+      .callTool(
+        "__codex_inline_visualization_hover__",
+        { ...report, eventTime: globalThis.performance.timeOrigin + event.timeStamp },
+      )
+      .catch(() => {});
+  };
+
+  let hoveredElement;
+  let isTouchHover = false;
+  let latestHover = null;
+  let latestResetTime = 0;
+  const handlePointerHover = (event) => {
+    const isTouch = event.pointerType === "touch";
+    const element = isTouch ? undefined : event.composedPath().find((element) => element instanceof Element);
+    latestHover = { event, element, isTouch };
+    if (event.type === "pointermove" && element === hoveredElement && isTouch === isTouchHover) {
+      return;
+    }
+    hoveredElement = element;
+    isTouchHover = isTouch;
+    reportHover(event, !isTouch, isTouch, isTouch ? undefined : describeTarget(element));
+  };
+  const clearHover = (event) => {
+    hoveredElement = undefined;
+    isTouchHover = false;
+    latestHover = null;
+    reportHover(event, false);
+  };
+  globalThis.addEventListener("openai:set_globals", (event) => {
+    const resetTime = event.detail?.globals?.visualizationHoverReset;
+    if (typeof resetTime !== "number" || !Number.isFinite(resetTime) || resetTime <= latestResetTime) {
+      return;
+    }
+    latestResetTime = resetTime;
+    const latest = latestHover;
+    hoveredElement = undefined;
+    isTouchHover = false;
+    latestHover = null;
+    previousSnapshot = JSON.stringify({ isHovering: false });
+    // A host-observed exit can arrive after the pointer has already reentered.
+    if (latest != null && globalThis.performance.timeOrigin + latest.event.timeStamp > resetTime) {
+      latestHover = latest;
+      hoveredElement = latest.element;
+      isTouchHover = latest.isTouch;
+      reportHover(latest.event, !latest.isTouch, latest.isTouch,
+        latest.isTouch ? undefined : describeTarget(latest.element));
+    }
+  });
+  globalThis.addEventListener("pointerover", handlePointerHover, { capture: true });
+  // Moves between descendants in one shadow root do not emit pointerover outside
+  // that root. The identity guard avoids selector work while a target is unchanged.
+  globalThis.addEventListener("pointermove", handlePointerHover, { capture: true });
+  globalThis.addEventListener(
+    "pointerout",
+    (event) => {
+      if (event.pointerType !== "touch" && event.relatedTarget == null) {
+        clearHover(event);
+      }
+    },
+    { capture: true },
+  );
+  globalThis.addEventListener("pagehide", clearHover);
+})();
+</script>
+<script>
+(() => {
+  const report = (tool, args) => void globalThis.openai.callTool(tool, args).catch(() => {});
+  const reportInput = (method) => report("__codex_inline_visualization_input__", { method });
+  globalThis.addEventListener("pointerdown", () => reportInput("pointer"), { capture: true });
+  globalThis.addEventListener("keydown", (event) => {
+    if (!event.isComposing && event.key !== "Shift" && !event.altKey && !event.ctrlKey && !event.metaKey) {
+      reportInput(["Tab","ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(event.key) ? "keyboard-navigation" : "keyboard");
+    }
+  }, { capture: true });
+
+  const bubbledClicks = new WeakSet();
+  globalThis.addEventListener("click", (event) => bubbledClicks.add(event));
+  globalThis.addEventListener("click", (event) => {
+    if (false && (!event.isTrusted || event.button !== 0 || event.detail === 0 ||
+        event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || globalThis.getSelection()?.isCollapsed === false)) return;
+    // Capture the path before a control can remove itself. Custom delegated
+    // controls can opt in with data-visualization-interactive.
+    const elements = event.composedPath().filter((target) => target instanceof Element);
+    const control = elements.find((element) => element.matches("button, input, select, textarea, label, summary, a[href],\naudio[controls], video[controls], [onclick], [data-visualization-interactive],\n[contenteditable]:not([contenteditable=\"false\"]), [role~=\"button\"], [role~=\"checkbox\"],\n[role~=\"combobox\"], [role~=\"gridcell\"], [role~=\"link\"], [role~=\"listbox\"], [role~=\"menuitem\"],\n[role~=\"menuitemcheckbox\"], [role~=\"menuitemradio\"], [role~=\"option\"], [role~=\"radio\"],\n[role~=\"scrollbar\"], [role~=\"searchbox\"], [role~=\"slider\"], [role~=\"spinbutton\"],\n[role~=\"switch\"], [role~=\"tab\"], [role~=\"textbox\"], [role~=\"treeitem\"]"));
+    const widgetControl = event.isTrusted && control != null &&
+      !control.matches('img, [role~="img"]') &&
+      !elements.some((element) => element.matches('a[href], [role~="link"]'));
+    const isInteractiveTarget = control != null || elements.some((element) =>
+      (element.hasAttribute("tabindex") && element.tabIndex >= 0) || (false && element.onclick != null)) ||
+      (elements[0] != null && getComputedStyle(elements[0]).cursor === "pointer");
+    // Picking a Design target cancels native focus and can leave Escape in the wrapper.
+    if (event.isTrusted && event.button === 0 && globalThis.openai?.visualizationAnnotation?.active &&
+      globalThis.frameElement?.ownerDocument.hasFocus() && !document.hasFocus()) {
+      globalThis.focus();
+    }
+    // Use a task, not a microtask: native dispatch can run microtasks between
+    // listeners. Propagation flags are reset when dispatch finishes:
+    // https://dom.spec.whatwg.org/#concept-event-dispatch
+    globalThis.setTimeout(() => report("__codex_inline_visualization_click__", {
+      ...(widgetControl ? {widgetControl: true} : {}),
+      isInteractive: isInteractiveTarget || event.defaultPrevented ||
+        (event.bubbles && !bubbledClicks.has(event)),
+    }), 0);
+  }, { capture: true });
+})();
+</script>
+<script>
+(() => {
+  const handlesArrows = (element) => element.matches('input, textarea, select, [role="slider"], [role="spinbutton"], [role="combobox"], [role="listbox"], [role="grid"], [role="tree"], [role="tablist"], [role="menu"]') ||
+    (element.scrollWidth > element.clientWidth && ["auto", "scroll"].includes(globalThis.getComputedStyle(element).overflowX));
+  globalThis.addEventListener("keydown", (event) => {
+    if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
+      return;
+    }
+    const arrow = event.key === "ArrowLeft" || event.key === "ArrowRight";
+    const shouldForward = () => globalThis.openai?.displayMode === "fullscreen" && (event.key === "Escape" || arrow);
+    if (!shouldForward()) return;
+    const elements = event.composedPath().filter((node) => node instanceof HTMLElement);
+    if (arrow && (elements[0]?.matches(":read-write") || elements.some(handlesArrows))) return;
+    // Let the widget handle the key before forwarding it across the sandbox.
+    globalThis.setTimeout(() => {
+      if (!event.defaultPrevented && shouldForward()) {
+        void globalThis.openai.callTool("__codex_inline_visualization_preview_key__", {
+          key: event.key,
+        }).catch(() => {});
+      }
+    }, 0);
+  });
+})();
+</script>
+
+<script>
+(() => {
+  const tickets = new WeakMap();
+  let hadError = false;
+  globalThis[Symbol.for("openai.visualize.readiness")] = {
+    onError() {
+      if (!true || hadError) return;
+      hadError = true;
+      this.onChange?.();
+    },
+    // A throwing script can leave another chart's ticket unfinished.
+    canRevealPartial(hosts) {
+      return hadError && hosts.some((host) => tickets.get(host)?.done &&
+        host.isConnected && host.clientWidth > 0 && host.clientHeight > 0 &&
+        host.checkVisibility({ visibilityProperty: true, opacityProperty: true }));
+    },
+    awaitReady(host) {
+      const ticket = { done: false };
+      tickets.set(host, ticket);
+      this.onChange?.();
+      return ticket;
+    },
+    ready(ticket) {
+      ticket.done = true;
+      this.onChange?.();
+    },
+    canReveal(host) {
+      const ticket = tickets.get(host);
+      if (ticket == null) return false;
+      if (ticket.done) return true;
+      // A closed disclosure can retain layout boxes but defer resize notifications.
+      let panel = host.closest("details:not([open])");
+      while (panel && host.checkVisibility) {
+        if (panel.checkVisibility?.() !== false) {
+          // The first summary stays visible. The browser supplies a control if omitted.
+          const summary = panel.querySelector(":scope > summary");
+          const opener = summary ?? panel;
+          // A nested control can gain height without resizing the chart.
+          if (opener.offsetHeight === 0 && this.onChange) {
+            this.openerObserver ??= new ResizeObserver(this.onChange);
+            this.openerObserver.observe(opener, { box: "border-box" });
+          }
+          return !summary?.contains(host) && !host.checkVisibility() &&
+            opener.offsetHeight > 0 && !opener.closest("[inert]") &&
+            opener.checkVisibility({ visibilityProperty: true, opacityProperty: true });
+        }
+        panel = panel.parentElement?.closest("details:not([open])");
+      }
+      // A closed panel needs its controls before it can draw.
+      return host.clientWidth === 0 &&
+        Array.from(document.querySelectorAll("button, input, select, textarea, label, summary, a[href],\naudio[controls], video[controls], [onclick], [data-visualization-interactive],\n[contenteditable]:not([contenteditable=\"false\"]), [role~=\"button\"], [role~=\"checkbox\"],\n[role~=\"combobox\"], [role~=\"gridcell\"], [role~=\"link\"], [role~=\"listbox\"], [role~=\"menuitem\"],\n[role~=\"menuitemcheckbox\"], [role~=\"menuitemradio\"], [role~=\"option\"], [role~=\"radio\"],\n[role~=\"scrollbar\"], [role~=\"searchbox\"], [role~=\"slider\"], [role~=\"spinbutton\"],\n[role~=\"switch\"], [role~=\"tab\"], [role~=\"textbox\"], [role~=\"treeitem\"]"))
+          .some((control) => control.offsetHeight > 0);
+    },
+  };
+})();
+</script>
+
+
+
+
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Минуле українського народу — 5 клас</title><style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#302a28;background:#f3ede1;line-height:1.55}*{box-sizing:border-box}body{margin:0}.shell{max-width:1000px;margin:auto;padding:22px}.hero{overflow:hidden;position:relative;background:#253344;color:#fff6df;border-radius:22px;padding:30px 30px 26px;box-shadow:0 10px 25px #2c242526;border:1px solid #a98b5e}.hero:after{content:"";position:absolute;right:-62px;top:-80px;border:1px solid #ddb87955;border-radius:50%;height:320px;width:320px;box-shadow:0 0 0 22px #ddb87912,0 0 0 44px #ddb8790a;pointer-events:none}.hero h1{position:relative;font:700 clamp(28px,5vw,44px)/1.15 Georgia,serif;margin:8px 0 12px;z-index:1;max-width:750px}.eyebrow{color:#ebcb8a;letter-spacing:.10em;font-weight:700;font-size:12px;text-transform:uppercase}.hero p{margin:0;color:#e8e1d2;max-width:690px}.book{position:relative;float:right;font-size:64px;line-height:1;margin:10px 9px;z-index:1}.author{margin-top:16px!important;font-size:12px!important;line-height:1.5;color:#e4d7c0!important;max-width:770px!important}.meta{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 0}.meta span{border:1px solid #e3c58860;background:#f0d39c13;border-radius:20px;padding:5px 11px;font-size:13px}.panel{background:#fffdf8;border:1px solid #dcd0bb;border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 3px 10px #342d1c0a}.identity{display:grid;grid-template-columns:2fr 1fr;gap:16px}.identity label{font-weight:700}.identity input,.identity select{width:100%;margin-top:7px}.input,select{border:1px solid #b7a88d;border-radius:8px;background:#fff;color:#252521;padding:11px 12px;font:inherit;min-width:0}select{width:100%}input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid #bd8a3e;outline-offset:2px}.guide{font-size:14px;margin-top:4px;color:#5e5548}.toolbar{position:sticky;top:0;z-index:9;background:#fffdf8ee;border:1px solid #dbcdb6;border-radius:12px;box-shadow:0 4px 16px #30271915;padding:10px 14px;display:grid;gap:8px;backdrop-filter:blur(8px)}.barrow{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.progress{height:7px;border-radius:6px;background:#e4dac9;overflow:hidden}.fill{height:100%;background:#a46e26;width:0;transition:width .2s}.small{font-size:13px;color:#665b4d}button{font:inherit;border:0;cursor:pointer;border-radius:9px;padding:10px 15px;font-weight:700;min-height:40px}.nav{background:#eae3d6;color:#333}.primary{background:#833b40;color:#fff}.secondary{background:#253344;color:#fff}.block-title{scroll-margin-top:120px;margin:28px 0 14px;background:#e5dac7;border-left:6px solid #a16a38;border-radius:10px;padding:14px 18px}.block-title h2{margin:0;font-size:24px;color:#273444}.block-title p{margin:3px 0 0;color:#514a40;font-size:14px}.q{scroll-margin-top:125px;border:1px solid #d7cbb6;background:#fffcf6;border-radius:14px;padding:17px 20px;margin-bottom:12px}.qhead{display:flex;justify-content:space-between;align-items:start;gap:10px}.qhead h3{font-size:17px;margin:0 0 10px}.points{font-size:12px;border-radius:12px;background:#f0e6d4;padding:4px 8px;white-space:nowrap;color:#644620}.option{display:flex;gap:12px;align-items:center;border:1px solid #e1d5c1;background:#fff;border-radius:9px;padding:10px 12px;margin:6px 0;cursor:pointer}.option:has(input:checked){border-color:#87535b;background:#f7eaec}.option input{accent-color:#833b40;width:18px;height:18px;flex-shrink:0;margin:0}.matchrow{display:grid;grid-template-columns:1.25fr 1fr;gap:12px;align-items:center;margin-top:9px;padding-top:9px;border-top:1px solid #ede5d8}.matchrow span{font-weight:550}.matchrow select{min-width:0}.passage{background:#f4e7cc;border:1px solid #cfb689;border-radius:14px;padding:22px;margin:20px 0 12px;position:relative}.passage h3{font:700 23px Georgia,serif;color:#604427;margin:0 0 10px}.passage p{font:19px/1.65 Georgia,serif;margin:0 0 10px}.passage small{color:#655440}.actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-top:22px}.error{color:#9e2532;font-weight:600}.scoregrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.score{background:#f4e8d6;border-radius:14px;padding:18px;text-align:center}.score b{display:block;color:#833b40;font-size:42px;line-height:1.1}.score span{font-size:14px}.report-row{padding:10px 0;border-bottom:1px solid #e4dbcc;break-inside:avoid}.report-row strong{font-size:14px}.report-row p{margin:4px 0;font-size:13px}.report-row .status{float:right;color:#5f4f38;font-weight:bold}.resulthead{border-bottom:2px solid #ad8957;padding-bottom:10px}.footer{font-size:12px;color:#6a6054;text-align:center;margin-top:20px}.hide,[hidden]{display:none!important}.note{color:#574c3d;font-size:14px}
+@media(max-width:640px){.shell{padding:10px}.hero{padding:20px 16px}.book{font-size:44px}.identity{grid-template-columns:1fr}.q{padding:14px}.matchrow{grid-template-columns:1fr;gap:5px}.points{font-size:11px}.toolbar{position:static}.block-title h2{font-size:20px}.barrow button{font-size:12px}.score b{font-size:34px}}
+@media print{html,body{background:#fff!important}.shell{padding:0;max-width:none}.hero,.toolbar,#identity,#quiz,#finishbar,.footer,.no-print{display:none!important}#result{display:block!important;box-shadow:none;border:none;margin:0;padding:0}.score{border:1px solid #999;background:none}.report-row{break-inside:avoid}.scoregrid{break-inside:avoid}.resulthead{break-inside:avoid}}
+</style></head><body><main class="shell">
+<header class="hero"><div class="book" aria-hidden="true">📜</div><div class="eyebrow">Українська література · 5 клас</div><h1>Минуле українського народу</h1><p>Діагностувальна робота за легендами, народним переказом, літописними оповідями, драмою-казкою та історичним оповіданням.</p><div class="meta"><span>45 хвилин</span><span>ГР2 · 12 балів</span><span>ГР4 · 12 балів</span></div><p class="author">Структуру та візуальне оформлення згенеровано за допомогою ШІ (ChatGPT), перевірено та адаптовано вчителем Іриною ЧЕРЧУКАН.</p><div class="no-print" style="position:relative;z-index:2;margin-top:14px"><button id="downloadHtml" type="button" class="nav">Завантажити HTML-файл</button><span id="downloadStatus" style="margin-left:8px;font-size:13px"></span></div></header>
+<section class="panel" id="identity"><div class="identity"><label>Прізвище та ім’я учня / учениці<input class="input" id="student" autocomplete="off" placeholder="Введи прізвище та ім’я" required=""></label><label>Клас<input class="input" id="classroom" placeholder="Наприклад, 5-А" autocomplete="off" required=""></label></div><p class="guide">Уважно читай завдання. За відповідності нараховується 0,5 бала за кожну правильну пару; за послідовність — 0,25 бала за кожну подію на правильному місці. Завдання з кількома відповідями оцінюється лише за повний правильний набір. Результати з’являться після завершення.</p></section>
+<div class="toolbar" id="toolbar"><div class="barrow"><strong id="progressText">Заповнено: 0 / 20</strong><div><button type="button" class="nav" data-jump="group2">ГР2</button> <button type="button" class="nav" data-jump="group4">ГР4</button></div></div><div class="progress" role="progressbar" aria-label="Заповнені завдання" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" id="progress"><div class="fill" id="fill"></div></div></div>
+<form id="quiz" novalidate=""></form>
+<div id="finishbar" class="actions"><span class="note">Перевір, чи заповнив / заповнила всі завдання.</span><button class="primary" type="button" id="finish">Завершити роботу</button><div role="alert" id="warning" class="error"></div></div>
+<section id="result" class="panel" hidden="" aria-live="polite"><div class="resulthead"><h2>Результат діагностувальної роботи</h2><p id="resultName"></p><div class="scoregrid"><div class="score"><b id="score2"></b><span>ГР2 · Працює з текстом</span></div><div class="score"><b id="score4"></b><span>ГР4 · Досліджує мовлення</span></div></div><p class="note">Бали за групами подано окремо. Остаточну оцінку визначає вчитель.</p></div><div class="actions no-print"><button type="button" class="primary" id="print">Зберегти результат у PDF / друк</button><button type="button" class="secondary" id="copy">Скопіювати результат</button><span id="exportStatus" class="small"></span></div><h3>Виконані завдання</h3><div id="report"></div></section>
+<footer class="footer">Відповіді не надсилаються автоматично. Після завершення надішли вчителю PDF або скриншот результату.</footer>
+</main><script id="exam-script">
+const QUESTIONS=[{"g":2,"t":"one","p":1,"q":"«Калина». Чому кущ попросив дівчинку подарувати йому своє ім’я?","o":["Хотів, щоб його боялися.","Хотів зберегти пам’ять про її добре серце.","Прагнув стати найвищим деревом.","Бажав отримати чарівну силу."],"a":1},{"g":2,"t":"one","p":1,"q":"«Берегиня». Чому Чорнобог захотів знищити Сварога й Берегиню?","o":["Вони забрали його скарби.","Вони хотіли стати правителями підземного світу.","Вони навчали людей жити краще, а світло загрожувало його темним силам.","Вони відмовилися допомогти йому збудувати палац."],"a":2},{"g":2,"t":"one","p":1,"q":"«Прийом у запорожці». Яка поведінка новачка свідчила, що він годиться в козаки?","o":["Не розгубився, а самостійно вирішив, що робити з кашею.","Залишив кашу сирою й пішов додому.","Злякався, розплакався і покинув курінь.","Чекав, поки козаки повернуться, нічого не роблячи."],"a":0},{"g":2,"t":"one","p":1,"q":"За оповіддю про заснування Києва, звідки походить назва міста?","o":["Від назви річки.","Від імені сестри братів.","Від назви гори.","Від імені старшого брата."],"a":3},{"g":2,"t":"one","p":1,"q":"«Микита Кожум’яка». Чиї прохання зрештою переконали Микиту піти на двобій зі Змієм?","o":["Торговців.","Дітей.","Ворожих посланців.","Князівських воїнів."],"a":1},{"g":2,"t":"one","p":1,"q":"«Богатирська застава». Що дало Будимирові змогу врятувати Білгород?","o":["Велике військо сусіднього князя.","Чарівна зброя.","Мудрість, винахідливість і допомога містян.","Втеча мешканців із міста."],"a":2},{"g":2,"t":"match","p":2,"q":"Упізнай героя за вчинком.","rows":["Навчала людей ткати біле полотно.","Відгукнувся на прохання дітей і став на двобій.","Запропонував порятунок обложеного міста без бою.","Посадила й доглядала рослину біля дороги."],"o":["Микита Кожум’яка","Калинка","Будимир","Берегиня"],"a":[3,0,2,1]},{"g":2,"t":"order","p":1,"q":"«Богатирська застава». Віднови послідовність подій. Біля кожної події обери номер від 1 до 4.","rows":["Посланців ворога пригостили їжею з криниць.","Печеніги оточили Білгород.","Містяни за порадою Будимира підготували криниці з їжею.","Печеніги зняли облогу."],"o":["1","2","3","4"],"a":[2,0,1,3]},{"g":2,"t":"match","p":2,"q":"Знайди в новому тексті відповідь на кожне запитання.","passage":true,"rows":["Хто сприяв поширенню книжної культури?","Яку мову використовували для перекладу книг?","Де князь зберігав книги?","Із чим літописець порівнює книги?"],"o":["У храмі Святої Софії","Князь Ярослав","Із річками, що напоюють світ","Слов’янську"],"a":[1,3,0,2]},{"g":2,"t":"multi","p":1,"q":"Які ДВА висновки випливають із прочитаного уривка?","o":["Знання мають цінність для всього суспільства.","Літописець вважав книги непотрібними.","Ярослав дбав про перекладання й збереження книг.","Книги виникли лише за правління Ярослава."],"a":[0,2],"n":2},{"g":4,"t":"one","p":1,"q":"Яке твердження найточніше розкриває особливість народної легенди?","o":["У ній обов’язково наведено точний рік кожної події.","Вона призначена лише для постановки на сцені.","Вона поєднує реальне й незвичайне, часто пояснюючи походження явищ чи назв.","У ній немає фантастичних елементів."],"a":2},{"g":4,"t":"one","p":1,"q":"Чим народний переказ передусім відрізняється від чарівної казки?","o":["Передає народну пам’ять про історичні події, постаті та звичаї.","Завжди написаний віршами.","Містить лише репліки персонажів.","Має обов’язковий чарівний предмет."],"a":0},{"g":4,"t":"one","p":1,"q":"Що означає літописний вислів «У літо…»?","o":["Коли стало тепло.","Під час канікул.","У незвичайній країні.","Такого-то року."],"a":3},{"g":4,"t":"one","p":1,"q":"Яка ознака будови тексту допомагає впізнати драматичний твір?","o":["Розповідь ведеться за роками.","Слова персонажів подано окремими репліками, є ремарки.","Є лише опис природи.","Усі події переказує один оповідач."],"a":1},{"g":4,"t":"one","p":1,"q":"Прочитай запис, створений за мотивами «Микити Кожум’яки»: «Микита (рішуче). Я захищу людей!» Яку функцію виконує слово в дужках?","o":["Називає час події.","Пояснює значення історизму.","Вказує, з якою інтонацією говорити героєві.","Є частиною репліки, яку Микита вимовляє вголос."],"a":2},{"g":4,"t":"one","p":1,"q":"Навіщо Сергій Плачинда використовує в історичному оповіданні слова віче, дружина, сита?","o":["Щоб передати особливості життя та мовлення минулої доби.","Щоб розповісти про майбутнє.","Щоб зробити текст сучасною науковою статтею.","Щоб усі персонажі говорили іноземною мовою."],"a":0},{"g":4,"t":"match","p":2,"q":"Установи відповідність: жанр — характерна особливість.","rows":["Легенда","Народний переказ","Літопис","Історичне оповідання"],"o":["Художня прозова розповідь, заснована на подіях минулого","Усна розповідь про відомі події, звичаї чи людей","Записи про події за роками","Незвичайна оповідь, що може пояснювати походження явища або назви"],"a":[3,1,2,0]},{"g":4,"t":"match","p":2,"q":"Віднови словничок дослідника.","rows":["Репліка","Ремарка","Віче","Пергамент"],"o":["Загальні народні збори","Матеріал для письма з обробленої шкіри","Висловлювання дійової особи","Авторська вказівка щодо дії, інтонації, обстановки"],"a":[2,3,0,1]},{"g":4,"t":"multi","p":1,"q":"Обери ТРИ ознаки, які пояснюють, чому «Микита Кожум’яка» — драма-казка.","o":["У творі є фантастичний образ Змія.","Усі події записано за точними роками.","Текст містить репліки дійових осіб.","Є авторські ремарки.","Твір є науковим звітом про життя ремісників."],"a":[0,2,3],"n":3},{"g":4,"t":"multi","p":1,"q":"Обери ДВА елементи історичної основи «Богатирської застави», відомі з літописної розповіді.","o":["Розгорнута біографія Будимира в оповіданні.","Облога Білгорода печенігами.","Детально відтворені розмови вигаданих персонажів.","Епізод із порятунком міста завдяки хитрощам із криницями."],"a":[1,3],"n":2}];
+const PASSAGE={"title":"Книжна мудрість Ярослава","text":"У літо 1037. Князь Ярослав розбудовував Київ, звів храм Святої Софії та інші церкви. Він любив книжки й читав їх удень і вночі. Ярослав зібрав багатьох писців, які перекладали книги з грецької на слов’янську мову та переписували їх. Князь зібрані книги розмістив у храмі Святої Софії. Літописець високо цінував книжну мудрість: він порівнював книги з річками, що напоюють світ, адже з них люди черпають знання.","note":"Навчальна адаптація запису з «Повісті минулих літ» під 1037 роком (не дослівна цитата)."};
+const $=id=>document.getElementById(id);
+const labels="АБВГДЕ";
+let finished=false;
+const sourceScript=document.getElementById("exam-script");const sourceForDownload=sourceScript?"<!doctype html><html lang=\"uk\">"+document.head.outerHTML+"<body>"+document.querySelector("main.shell").outerHTML+"<script id=\"exam-script\">"+sourceScript.textContent+"<"+"/script></body></html>":null;
+$("downloadHtml").addEventListener("click",()=>{try{if(!sourceForDownload)throw Error("source unavailable");const url=URL.createObjectURL(new Blob([sourceForDownload],{type:"text/html;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="ukrlit_5_minule_gr2_gr4.html";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);$("downloadStatus").textContent="Якщо файл не завантажився, скористайся меню вкладення."}catch(e){$("downloadStatus").textContent="У цьому вікні завантаження може бути недоступне."}});
+function grade(q,v){if(q.t==="one")return v===q.a?q.p:0;if(q.t==="multi"){return v.length===q.a.length&&q.a.every(x=>v.includes(x))?q.p:0}return q.a.reduce((s,a,i)=>s+(v[i]===a?q.p/q.a.length:0),0)}
+function complete(q,v){if(q.t==="one")return v!==null;if(q.t==="multi")return v.length>0;return v.every(x=>x!==null)&&(q.t!=="order"||new Set(v).size===v.length)}
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+function showPassage(parent){const p=el("article","passage");p.append(el("div","small","Незнайомий текст · Прочитай перед завданнями 9–10"),el("h3","",PASSAGE.title),el("p","",PASSAGE.text),el("small","",PASSAGE.note));parent.append(p)}
+function render(){const f=$("quiz");f.innerHTML="";let last=0;QUESTIONS.forEach((q,i)=>{if(q.g!==last){last=q.g;let h=el("div","block-title");h.id="group"+q.g;h.append(el("h2","",q.g===2?"ГР2 · Працює з текстом":"ГР4 · Досліджує мовлення"),el("p","",q.g===2?"Пригадай прочитані твори, віднови події та досліди незнайомий літописний текст.":"Розпізнай жанри, досліди будову творів та значення слів."));f.append(h)}if(q.passage)showPassage(f);const card=el("section","q");card.id="q"+i;card.setAttribute("aria-labelledby","title"+i);let head=el("div","qhead");let title=el("h3","",(i+1)+". "+q.q);title.id="title"+i;head.append(title,el("span","points",q.p+" "+(q.p===1?"бал":"бали")));card.append(head);
+if(q.t==="one"||q.t==="multi"){if(q.t==="multi")card.append(el("div","small","Обери рівно "+q.n+" варіанти."));q.o.forEach((o,j)=>{let l=el("label","option");let input=el("input");input.type=q.t==="one"?"radio":"checkbox";input.name="v"+i;input.value=j;l.append(input,el("span","",labels[j]+". "+o));card.append(l)})}else{if(q.t==="match")card.append(el("div","small","Обирай відповідь у кожній комірці. Кожна правильна пара — 0,5 бала."));q.rows.forEach((r,j)=>{let row=el("label","matchrow");let select=el("select");select.name="v"+i+"_"+j;select.setAttribute("aria-label",r);let empty=el("option","","— Обери —");empty.value="";select.append(empty);q.o.forEach((o,k)=>{let opt=el("option","",q.t==="order"?o:labels[k]+". "+o);opt.value=k;select.append(opt)});row.append(el("span","",r),select);card.append(row)})}f.append(card)});update()}
+function values(q,i){let card=$("q"+i);if(q.t==="one"){let a=card.querySelector("input:checked");return a?Number(a.value):null}if(q.t==="multi")return Array.from(card.querySelectorAll("input:checked")).map(e=>Number(e.value));return Array.from(card.querySelectorAll("select")).map(s=>s.value===""?null:Number(s.value))}
+function update(){const count=QUESTIONS.filter((q,i)=>complete(q,values(q,i))).length;$("progressText").textContent="Заповнено: "+count+" / "+QUESTIONS.length;$("fill").style.width=(100*count/QUESTIONS.length)+"%";$("progress").setAttribute("aria-valuenow",count)}
+function fmt(n){return String(Math.round(n*100)/100).replace(".",",")}
+function summarize(q,v){if(q.t==="one")return v===null?"Не обрано":q.o[v];if(q.t==="multi")return v.length?v.map(x=>q.o[x]).join("; "):"Не обрано";return q.rows.map((r,i)=>r+" → "+(v[i]===null?"не обрано":q.o[v[i]])).join("; ")}
+function submit(){if(finished)return;const name=$("student").value.trim(),cl=$("classroom").value.trim();if(!name||!cl){$("warning").textContent="Заповни прізвище, ім’я та клас.";(!name?$("student"):$("classroom")).focus();return}const all=QUESTIONS.map(values);const missing=QUESTIONS.findIndex((q,i)=>!complete(q,all[i]));if(missing!==-1){$("warning").textContent="Завершити поки не можна: перевір завдання № "+(missing+1)+". У послідовності номери не мають повторюватися.";const card=$("q"+missing);card.scrollIntoView({behavior:"smooth",block:"center"});const first=card.querySelector("select,input");if(first)first.focus({preventScroll:true});return}
+finished=true;let sums={2:0,4:0};let report=$("report");report.replaceChildren();QUESTIONS.forEach((q,i)=>{let pts=grade(q,all[i]);sums[q.g]+=pts;let line=el("div","report-row");line.append(el("div","status",fmt(pts)+" / "+q.p),el("strong","",(i+1)+". "+q.q),el("p","","Відповідь: "+summarize(q,all[i])));report.append(line)});$("resultName").textContent=name+" · "+cl+" · "+new Date().toLocaleDateString("uk-UA");$("score2").textContent=fmt(sums[2])+" / 12";$("score4").textContent=fmt(sums[4])+" / 12";$("quiz").hidden=true;$("identity").hidden=true;$("toolbar").hidden=true;$("finishbar").hidden=true;$("result").hidden=false;$("result").scrollIntoView({behavior:"smooth",block:"start"})}
+document.querySelectorAll("[data-jump]").forEach(b=>b.addEventListener("click",()=>$(b.dataset.jump).scrollIntoView({behavior:"smooth"})));$("quiz").addEventListener("change",()=>{$("warning").textContent="";update()});$("finish").addEventListener("click",submit);$("print").addEventListener("click",()=>{try{window.print()}catch(e){$("exportStatus").textContent="Зроби скриншот або скопіюй результат."}});$("copy").addEventListener("click",async()=>{const txt="Діагностувальна робота: Минуле українського народу\n"+$("resultName").textContent+"\nГР2: "+$("score2").textContent+"\nГР4: "+$("score4").textContent+"\n\n"+$("report").innerText;try{await navigator.clipboard.writeText(txt);$("exportStatus").textContent="Результат скопійовано."}catch(e){$("exportStatus").textContent="Копіювання недоступне. Зроби скриншот результату."}});render();
+</script></body></html>
